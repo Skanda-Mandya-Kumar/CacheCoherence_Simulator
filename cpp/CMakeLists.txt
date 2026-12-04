@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(CacheCoherence_Simulator LANGUAGES CXX)
+add_executable(simulator main.cpp)
+target_compile_features(simulator PRIVATE cxx_std_17)
+set_target_properties(simulator PROPERTIES CXX_EXTENSIONS OFF)
