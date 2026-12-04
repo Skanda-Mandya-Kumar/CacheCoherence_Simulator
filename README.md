@@ -1,34 +1,48 @@
 # CacheCoherence_Simulator
 
-Educational Python architecture reference model.
+Independent educational implementations in Python and C++17.
 
-## Architecture and algorithm
-
-Core request → MESI state transitions → peer invalidation or sharing
+## Architecture
 
 ```text
-Core request → MESI state transitions → peer invalidation or sharing
+Core request → MESI transitions → invalidation or sharing.
 ```
 
-## Run locally
+## Repository layout
 
-Python 3.10 or newer; standard library only.
+| Path | Language / purpose |
+|---|---|
+| model.py | Python reference API |
+| demo.py | Python runnable example |
+| test_model.py | Python reference tests |
+| cpp/main.cpp | Standalone C++17 model and demonstration |
+| cpp/CMakeLists.txt | C++ build configuration |
+| docs/architecture.md | Broader planned design |
+| .github/workflows/tests.yml | Python CI |
+
+## Python
+
+Requires Python 3.10+, standard library only.
 
 ```bash
-git clone https://github.com/Skanda-Mandya-Kumar/CacheCoherence_Simulator.git
-cd CacheCoherence_Simulator
 python demo.py
 python -m unittest discover -v
 ```
 
-## Files and configuration
+## C++
 
-- model.py: simulation API; parameters are passed through constructors or functions.
-- demo.py: example workload; modify its arguments to explore the model.
-- test_model.py: deterministic reference test.
-- docs/architecture.md: planned broader design.
-- .github/workflows/tests.yml: CI test configuration.
+Requires a C++17 compiler and optionally CMake 3.16+.
 
-## Scope and limitations
+```bash
+cmake -S cpp -B build
+cmake --build build
+./build/simulator
+```
 
-Single line; no MOESI or data writeback timing. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
+Alternatively: `g++ -std=c++17 -O2 cpp/main.cpp -o simulator && ./simulator`.
+
+Run commands from the repository root after cloning. Edit demo.py or cpp/main.cpp to change the example workload. The implementations are independent; no Python/C++ bindings are required.
+
+## Limitations
+
+Single line; no MOESI or writeback timing. Neither benchmarking nor hardware validation is claimed. C++ build execution has not been verified. Broader design features are planned, not implemented.
