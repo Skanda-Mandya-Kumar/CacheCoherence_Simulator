@@ -1,20 +1,18 @@
 # CacheCoherence_Simulator
 
-MESI reference simulator. This is an educational baseline implementation in Python, not a hardware-validated simulator.
+Educational Python architecture reference model.
 
-## Architecture
+## Architecture and algorithm
 
-A core read or write updates a single shared line's per-core state. Reads downgrade exclusive owners; writes invalidate peers.
+Core request → MESI state transitions → peer invalidation or sharing
 
-```mermaid
-flowchart LR
- A[Workload or request] --> B[Architecture model]
- B --> C[State or timing result]
+```text
+Core request → MESI state transitions → peer invalidation or sharing
 ```
 
-## Quick start
+## Run locally
 
-Requires Python 3.10+; no third-party dependencies.
+Python 3.10 or newer; standard library only.
 
 ```bash
 git clone https://github.com/Skanda-Mandya-Kumar/CacheCoherence_Simulator.git
@@ -23,22 +21,14 @@ python demo.py
 python -m unittest discover -v
 ```
 
-## Example
+## Files and configuration
 
-```python
-from model import MESI
-m=MESI(4)
-for core,write in [(0,False),(1,False),(1,True),(2,False)]: print(m.access(core,write))
-```
+- model.py: simulation API; parameters are passed through constructors or functions.
+- demo.py: example workload; modify its arguments to explore the model.
+- test_model.py: deterministic reference test.
+- docs/architecture.md: planned broader design.
+- .github/workflows/tests.yml: CI test configuration.
 
-## Repository layout
+## Scope and limitations
 
-- `model.py`: reference model and public API.
-- `demo.py`: executable example; edit inputs to explore behavior.
-- `test_model.py`: deterministic reference test.
-- `docs/architecture.md`: broader planned architecture and metrics.
-- `.github/workflows/tests.yml`: automated unit-test workflow.
-
-## Limitations and future work
-
-No data values, writeback timing, multiple lines or MOESI. No benchmark or hardware validation is claimed. The architecture document describes the broader intended scope, not implemented features.
+Single line; no MOESI or data writeback timing. No benchmarking or hardware validation is claimed. Broader architecture features are planned, not implemented.
