@@ -2,6 +2,18 @@
 
 Independent educational implementations in Python and C++17.
 
+## Motivation
+
+My interest in cache architecture made me wonder what happens when two cores keep their own copies of the same data. How does one know when its copy is no longer valid?
+
+## Problem Statement
+
+Private caches can hold stale copies after another core writes.
+
+## Project Objectives
+
+Explore MESI sharing and invalidation in a simplified single-line model.
+
 ## Architecture
 
 ```text
